@@ -1,0 +1,1 @@
+global using Crevya.Domain.Common.Abstract;
