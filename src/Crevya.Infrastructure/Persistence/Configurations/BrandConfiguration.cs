@@ -25,11 +25,11 @@ public class BrandConfiguration : IEntityTypeConfiguration<Brand>
 
         builder.Property(b => b.ToneOfVoice)
             .HasDefaultValue(ToneOfVoice.Casual)
-            .IsRequired(false);
+            .IsRequired();
 
         builder.Property(b => b.ContentLanguage)
             .HasDefaultValue(ContentLanguage.JordanianArabic)
-            .IsRequired(false);
+            .IsRequired();
 
         builder.HasOne<ApplicationUser>()
             .WithMany()
