@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Crevya.Application/Crevya.Application.csproj" />
+    <Project Path="src/Crevya.Domain/Crevya.Domain.csproj" />
+    <Project Path="src/Crevya.Infrastructure/Crevya.Infrastructure.csproj" />
+    <Project Path="src/Crevya.WebApi/Crevya.WebApi.csproj" />
+  </Folder>
+</Solution>
