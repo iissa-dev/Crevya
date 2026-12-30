@@ -28,6 +28,27 @@ public static class DependencyInjection
         services.AddScoped<IJwtService, JwtService>();
         services.AddScoped<IIdentityService, IdentityService>();
 
+        services.Configure<AiProvidersOptions>(configuration.GetSection(AiProvidersOptions.SectionName));
+        var aiOptions = configuration.GetSection(AiProvidersOptions.SectionName).Get<AiProvidersOptions>() ?? new AiProvidersOptions();
+
+        var geminiApiKey = !string.IsNullOrWhiteSpace(aiOptions.Gemini.ApiKey)
+            ? aiOptions.Gemini.ApiKey
+            : Environment.GetEnvironmentVariable("GEMINI_API_KEY");
+
+        var geminiClient = string.IsNullOrWhiteSpace(geminiApiKey)
+            ? null
+            : new Client(apiKey: geminiApiKey);
+
+        foreach (var modelOptions in aiOptions.Gemini.Models)
+        {
+            var currentModel = modelOptions;
+            services.AddTransient<IAiContentProvider>(
+                _ => new GeminiContentProvider(geminiClient, currentModel));
+        }
+
+        services.AddScoped<IAiProviderOrchestrator, AiProviderOrchestrator>();
+        services.AddScoped<IAiImageProvider, MockImageProvider>();
+
         services.AddSingleton(TimeProvider.System);
         return services;
     }

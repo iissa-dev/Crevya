@@ -1,7 +1,10 @@
 global using System.ComponentModel.DataAnnotations;
 global using System.Reflection;
 global using System.Security.Claims;
+global using System.Text;
 global using System.Text.Json.Serialization;
+global using Crevya.Application.Ai;
+global using Crevya.Application.Ai.Strategies;
 global using Crevya.Application.Common.Interfaces;
 global using Crevya.Application.Features.Authentication.Commands.Login;
 global using Crevya.Application.Features.Authentication.Dtos;

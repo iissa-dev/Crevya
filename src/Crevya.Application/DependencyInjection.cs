@@ -12,6 +12,12 @@ public static class DependencyInjection
             cfg.RegisterServicesFromAssembly(assembly);
         });
 
+        services.AddSingleton<IContentTypeStrategy, AdPostStrategy>();
+        services.AddSingleton<IContentTypeStrategy, ReelScriptStrategy>();
+        services.AddSingleton<IContentTypeStrategy, ArticleToPostStrategy>();
+        services.AddSingleton<IContentTypeStrategy, HashtagsAndIdeasStrategy>();
+        services.AddSingleton<IPromptBuilder, PromptBuilder>();
+
         return services;
     }
 }
