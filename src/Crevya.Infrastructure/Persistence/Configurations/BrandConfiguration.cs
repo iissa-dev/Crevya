@@ -1,9 +1,3 @@
-using Crevya.Domain.Entities;
-using Crevya.Domain.Enums;
-using Crevya.Infrastructure.Identity;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 namespace Crevya.Infrastructure.Persistence.Configurations;
 
 public class BrandConfiguration : IEntityTypeConfiguration<Brand>

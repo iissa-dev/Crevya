@@ -1,9 +1,4 @@
-
 namespace Crevya.Application.Features.Authentication.Commands.Register;
-
-using Crevya.Application.Common.Interfaces;
-using Crevya.Domain.Common;
-using MediatR;
 
 public sealed class RegisterCommandHandler(IIdentityService identityService) : IRequestHandler<RegisterCommand, Result<Guid>>
 {

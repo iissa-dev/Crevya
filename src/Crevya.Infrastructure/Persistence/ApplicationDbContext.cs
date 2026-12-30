@@ -1,9 +1,3 @@
-using Crevya.Application.Common.Interfaces;
-using Crevya.Domain.Entities;
-using Crevya.Infrastructure.Identity;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore;
-
 namespace Crevya.Infrastructure.Persistence;
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
@@ -12,6 +6,14 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<RefreshToken> RefreshTokens { get; set; }
 
     public DbSet<Brand> Brands { get; set; }
+
+    public DbSet<ChatSession> ChatSessions { get; set; }
+
+    public DbSet<ContentGeneration> ContentGenerations { get; set; }
+
+    public DbSet<GeneratedImage> GeneratedImages { get; set; }
+
+    public DbSet<AiProviderLog> AiProviderLogs { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

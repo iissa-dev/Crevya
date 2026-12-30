@@ -1,10 +1,3 @@
-using System.Security.Claims;
-using Crevya.Application.Common.Interfaces;
-using Crevya.Application.Features.Authentication.Dtos;
-using Crevya.Domain.Common;
-using Crevya.Domain.Entities;
-using MediatR;
-
 namespace Crevya.Application.Features.Authentication.Commands.Login;
 
 public sealed class LoginCommandHandler(IIdentityService identityService, IJwtService jwtService, IHashService hashService, IApplicationDbContext dbContext) : IRequestHandler<LoginCommand, Result<TokenDto>>
@@ -17,6 +10,14 @@ public sealed class LoginCommandHandler(IIdentityService identityService, IJwtSe
             return Result.Failure<TokenDto>(userResult.Error);
 
         var user = userResult.Value;
+
+        var rolesResult = await identityService.GetUserRolesAsync(user.Id, cancellationToken);
+
+        if (rolesResult.IsFailure)
+            return Result.Failure<TokenDto>(rolesResult.Error);
+
+        var roles = rolesResult.Value;
+
         var claims = new List<Claim>
         {
             new(ClaimTypes.NameIdentifier, user.Id.ToString()),
@@ -24,12 +25,15 @@ public sealed class LoginCommandHandler(IIdentityService identityService, IJwtSe
             new(ClaimTypes.Email, user.Email ?? ""),
         };
 
-        // Todo: fetch user roles and add it to claim
+        foreach (var role in roles)
+        {
+            claims.Add(new Claim(ClaimTypes.Role, role));
+        }
 
         var accessToken = jwtService.GenerateAccessToken(claims);
         var refreshToken = jwtService.GenerateRefreshToken();
 
-        var tokenResult = RefreshToken.Create(user.Id, hashService.Hash(refreshToken), DateTime.UtcNow.AddDays(7));
+        var tokenResult = Domain.Entities.RefreshToken.Create(user.Id, hashService.Hash(refreshToken), DateTime.UtcNow.AddDays(7));
 
         if (tokenResult.IsFailure)
         {
@@ -46,7 +50,12 @@ public sealed class LoginCommandHandler(IIdentityService identityService, IJwtSe
             AccessToken = accessToken,
             RefreshToken = refreshToken,
             RefreshTokenExpiresAt = refreshTokenEntity.ExpiresAt,
-            CurrentUser = new CurrentUserDto(user.Id, user.UserName ?? "", user.Email ?? "", "", []), // Todo: Add role and roles
+            CurrentUser = new CurrentUserDto(
+                user.Id,
+                user.UserName ?? "",
+                user.Email ?? "",
+                roles.FirstOrDefault() ?? "",
+                roles),
         });
     }
 }

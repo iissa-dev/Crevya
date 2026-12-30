@@ -1,5 +1,3 @@
-using Crevya.Domain.Common;
-
 namespace Crevya.WebApi.Common.Extensions;
 
 public static class ResultExtensions

@@ -1,0 +1,16 @@
+global using System.ComponentModel.DataAnnotations;
+global using System.Reflection;
+global using System.Security.Claims;
+global using System.Text.Json.Serialization;
+global using Crevya.Application.Common.Interfaces;
+global using Crevya.Application.Features.Authentication.Commands.Login;
+global using Crevya.Application.Features.Authentication.Dtos;
+global using Crevya.Domain.Common;
+global using Crevya.Domain.Common.Dtos;
+global using Crevya.Domain.Common.Errors;
+global using Crevya.Domain.Entities;
+global using Crevya.Domain.Enums;
+global using MediatR;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.EntityFrameworkCore.Infrastructure;
+global using Microsoft.Extensions.DependencyInjection;

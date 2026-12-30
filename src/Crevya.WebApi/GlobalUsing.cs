@@ -1,0 +1,13 @@
+global using System.Text;
+global using Crevya.Application;
+global using Crevya.Application.Features.Authentication.Commands.Login;
+global using Crevya.Application.Features.Authentication.Commands.Logout;
+global using Crevya.Application.Features.Authentication.Commands.Register;
+global using Crevya.Domain.Common;
+global using Crevya.Infrastructure;
+global using Crevya.Infrastructure.Data;
+global using Crevya.WebApi.Common.Extensions;
+global using Crevya.WebApi.Endpoints;
+global using MediatR;
+global using Microsoft.AspNetCore.Authentication.JwtBearer;
+global using Microsoft.IdentityModel.Tokens;

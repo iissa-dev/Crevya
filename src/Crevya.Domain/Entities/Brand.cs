@@ -1,6 +1,3 @@
-using Crevya.Domain.Common;
-using Crevya.Domain.Enums;
-
 namespace Crevya.Domain.Entities;
 
 public class Brand : BaseEntity
@@ -28,23 +25,23 @@ public class Brand : BaseEntity
         ContentLanguage contentLanguage)
     {
         if (userId == Guid.Empty)
-            return Result.Failure<Brand>(new Error("InvalidUserId", "User id cannot be empty.", ErrorType.Validation));
+            return Result.Failure<Brand>(BrandErrors.InvalidUserId);
 
         if (string.IsNullOrWhiteSpace(name))
-            return Result.Failure<Brand>(new Error("InvlaidToken", "name Cannot be empty.", ErrorType.Validation));
+            return Result.Failure<Brand>(BrandErrors.EmptyName);
 
         if (string.IsNullOrWhiteSpace(description))
-            return Result.Failure<Brand>(new Error("InvlaidToken", "description Cannot be empty.", ErrorType.Validation));
+            return Result.Failure<Brand>(BrandErrors.EmptyDescription);
 
         if (string.IsNullOrWhiteSpace(targetAudience))
-            return Result.Failure<Brand>(new Error("InvlaidToken", "targetAudience Cannot be empty.", ErrorType.Validation));
+            return Result.Failure<Brand>(BrandErrors.EmptyTargetAudience);
 
         var brand = new Brand
         {
             UserId = userId,
-            Name = name,
-            Description = description,
-            TargetAudience = targetAudience,
+            Name = name.Trim(),
+            Description = description.Trim(),
+            TargetAudience = targetAudience.Trim(),
             ToneOfVoice = toneOfVoice,
             ContentLanguage = contentLanguage
         };
@@ -52,3 +49,4 @@ public class Brand : BaseEntity
         return Result.Success(brand);
     }
 }
+

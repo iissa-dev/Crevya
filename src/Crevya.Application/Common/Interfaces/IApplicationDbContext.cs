@@ -1,6 +1,3 @@
-using Crevya.Domain.Entities;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Infrastructure;
 namespace Crevya.Application.Common.Interfaces;
 
 public interface IApplicationDbContext
@@ -9,6 +6,11 @@ public interface IApplicationDbContext
 
     DbSet<RefreshToken> RefreshTokens { get; }
     DbSet<Brand> Brands { get; }
+    DbSet<ChatSession> ChatSessions { get; }
+    DbSet<ContentGeneration> ContentGenerations { get; }
+    DbSet<GeneratedImage> GeneratedImages { get; }
+    DbSet<AiProviderLog> AiProviderLogs { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }
+

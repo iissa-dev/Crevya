@@ -1,9 +1,3 @@
-using Crevya.Application.Common.Interfaces;
-using Crevya.Domain.Common;
-using Crevya.Domain.Enums;
-using Crevya.Infrastructure.Identity;
-using Microsoft.AspNetCore.Identity;
-
 namespace Crevya.Infrastructure.Services;
 
 public class IdentityService(UserManager<ApplicationUser> userManager) : IIdentityService
@@ -46,6 +40,28 @@ public class IdentityService(UserManager<ApplicationUser> userManager) : IIdenti
         }
 
         return Result.Success(user.Id);
+    }
+
+    public async Task<Result<IUser>> GetUserAsync(Guid userId, CancellationToken cancellationToken = default)
+    {
+        var user = await userManager.FindByIdAsync(userId.ToString());
+
+        if (user is null) return Result.Failure<IUser>(new Error("User not found", "not found", ErrorType.NotFound));
+
+        return Result.Success<IUser>(user);
+
+    }
+
+    public async Task<Result<IReadOnlyList<string>>> GetUserRolesAsync(Guid userId, CancellationToken cancellationToken = default)
+    {
+        var user = await userManager.FindByIdAsync(userId.ToString());
+
+        if (user is null)
+            return Result.Failure<IReadOnlyList<string>>(AuthErrors.UserNotFound);
+
+        var roles = await userManager.GetRolesAsync(user);
+
+        return Result.Success<IReadOnlyList<string>>(roles.ToList().AsReadOnly());
     }
 
     public async Task<Result<IUser>> ValidateCredentialsAsync(string userNameOrEmail, string password, CancellationToken cancellationToken = default)

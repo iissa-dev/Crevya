@@ -1,12 +1,3 @@
-
-using System.Text;
-using Crevya.Application;
-using Crevya.Infrastructure;
-using Crevya.Infrastructure.Data;
-using Crevya.WebApi.Endpoints;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
-
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
@@ -58,3 +49,4 @@ app.MapControllers();
 app.MapAuthEndpoints();
 
 app.Run();
+

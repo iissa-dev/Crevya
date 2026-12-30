@@ -1,9 +1,3 @@
-using System.ComponentModel.DataAnnotations;
-using System.Text.Json.Serialization;
-using Crevya.Application.Features.Authentication.Dtos;
-using Crevya.Domain.Common;
-using MediatR;
-
 namespace Crevya.Application.Features.Authentication.Commands.Login;
 
 public sealed class TokenDto
@@ -15,10 +9,10 @@ public sealed class TokenDto
     public CurrentUserDto? CurrentUser { get; set; }
 }
 
-
 public sealed record LoginCommand(
     [Required]
     string UserNameOrEmail,
     [Required]
     string Password
 ) : IRequest<Result<TokenDto>>;
+

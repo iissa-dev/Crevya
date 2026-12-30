@@ -1,12 +1,3 @@
-using Crevya.Application.Common.Interfaces;
-using Crevya.Infrastructure.Authentication;
-using Crevya.Infrastructure.Identity;
-using Crevya.Infrastructure.Persistence;
-using Crevya.Infrastructure.Services;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-
 namespace Crevya.Infrastructure;
 
 public static class DependencyInjection
@@ -18,7 +9,6 @@ public static class DependencyInjection
 
         services.AddDbContext<ApplicationDbContext>(options =>
             options.UseNpgsql(connectionString, npgsqlOption => npgsqlOption.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName)));
-
 
         services.AddScoped<IApplicationDbContext>(provider => provider.GetRequiredService<ApplicationDbContext>());
 
@@ -42,3 +32,4 @@ public static class DependencyInjection
         return services;
     }
 }
+

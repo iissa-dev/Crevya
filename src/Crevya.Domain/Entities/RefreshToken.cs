@@ -1,5 +1,3 @@
-using Crevya.Domain.Common;
-
 namespace Crevya.Domain.Entities;
 
 public class RefreshToken : BaseEntity
@@ -10,6 +8,7 @@ public class RefreshToken : BaseEntity
     public DateTime? RevokedAt { get; private set; }
 
     public bool IsRevoked => RevokedAt is not null;
+    public bool IsExpired => ExpiresAt <= DateTime.UtcNow;
 
     private RefreshToken() { }
 
@@ -41,3 +40,4 @@ public class RefreshToken : BaseEntity
         return Result.Success(token);
     }
 }
+

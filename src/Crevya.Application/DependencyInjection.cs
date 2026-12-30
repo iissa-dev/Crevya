@@ -1,6 +1,3 @@
-using System.Reflection;
-using Microsoft.Extensions.DependencyInjection;
-
 namespace Crevya.Application;
 
 public static class DependencyInjection
@@ -14,7 +11,6 @@ public static class DependencyInjection
         {
             cfg.RegisterServicesFromAssembly(assembly);
         });
-
 
         return services;
     }
